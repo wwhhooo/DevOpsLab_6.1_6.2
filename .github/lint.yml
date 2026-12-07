@@ -1,0 +1,17 @@
+name: Ansible lint and syntax check
+
+on: push
+
+jobs:
+  ansible-checks:
+    name: Ansible Lint
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run ansible-lint
+        run: ansible-lint playbook.yml
+
+      - name: Check playbook syntax
+        run: ansible-playbook playbook.yml --syntax-check
